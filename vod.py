@@ -96,8 +96,8 @@ class VideoSource:
 
 
 def main():
-    config = configparser.ConfigParser()
-    config.read("config.ini")
+    config = configparser.ConfigParser(interpolation=None)
+    config.read("config.ini", encoding="utf-8")
     step = config.getfloat("settings", "refresh_rate", fallback=0.5)
 
     parser = argparse.ArgumentParser()
